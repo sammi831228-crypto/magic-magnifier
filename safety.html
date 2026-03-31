@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trust & Safety - Magic Magnifier</title>
+    <meta name="description" content="Our commitment to cognitive safety and family connection. Developmentally appropriate, privacy-first, designed for healthy growth.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; line-height: 1.6; color: #333; }
+        .navbar { position: fixed; top: 0; left: 0; right: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); z-index: 1000; padding: 15px 0; box-shadow: 0 2px 20px rgba(0,0,0,0.05); }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 24px; font-weight: 700; color: #FF6B6B; display: flex; align-items: center; gap: 8px; text-decoration: none; }
+        .nav-links { display: flex; gap: 30px; align-items: center; }
+        .nav-links a { text-decoration: none; color: #666; font-weight: 500; }
+        .nav-links a:hover { color: #FF6B6B; }
+        .btn-primary { background: linear-gradient(135deg, #FF6B6B, #FF8E8E); color: white; padding: 12px 28px; border-radius: 25px; text-decoration: none; font-weight: 600; }
+        .hero { padding: 140px 20px 80px; background: linear-gradient(135deg, #E8F5E9 0%, #FFF5F5 50%, #E3F2FD 100%); text-align: center; }
+        .hero-container { max-width: 900px; margin: 0 auto; }
+        .safety-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(76,175,80,0.1); color: #4CAF50; padding: 10px 20px; border-radius: 25px; font-size: 14px; font-weight: 600; margin-bottom: 24px; }
+        .hero h1 { font-size: 42px; color: #2D3436; margin-bottom: 16px; }
+        .hero h1 span { color: #4CAF50; }
+        .hero .subtitle-en { font-size: 20px; color: #636E72; margin-bottom: 12px; }
+        .hero .subtitle-cn { font-size: 18px; color: #888; font-weight: 400; }
+        .commitment { padding: 60px 20px; background: white; text-align: center; }
+        .commitment-box { max-width: 900px; margin: 0 auto; padding: 40px; background: linear-gradient(135deg, #FAFAFA 0%, #F5F5F5 100%); border-radius: 20px; border-left: 4px solid #4CAF50; }
+        .commitment-box h2 { font-size: 24px; color: #2D3436; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .commitment-box p { font-size: 16px; color: #555; line-height: 1.8; margin-bottom: 16px; }
+        .commitment-box .cn-text { color: #777; font-size: 15px; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .safety-grid { padding: 80px 20px; background: white; }
+        .safety-grid .container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
+        .safety-card { padding: 40px 30px; border-radius: 20px; background: #FAFAFA; transition: all 0.3s; border: 2px solid transparent; }
+        .safety-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); border-color: #FF6B6B; }
+        .safety-header { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }
+        .safety-icon { font-size: 36px; }
+        .safety-title { flex: 1; }
+        .safety-title h3 { font-size: 18px; color: #2D3436; margin-bottom: 4px; }
+        .safety-title .cn { font-size: 14px; color: #888; }
+        .safety-slogan { font-size: 14px; color: #FF6B6B; font-weight: 600; margin-bottom: 20px; padding: 8px 16px; background: rgba(255,107,107,0.1); border-radius: 8px; display: inline-block; }
+        .safety-slogan .cn { color: #999; font-weight: 400; }
+        .safety-points { list-style: none; }
+        .safety-points li { padding: 16px 0; border-bottom: 1px solid #eee; }
+        .safety-points li:last-child { border-bottom: none; }
+        .point-title { font-size: 15px; color: #2D3436; font-weight: 600; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+        .point-title .badge { background: #4CAF50; color: white; font-size: 11px; padding: 2px 8px; border-radius: 4px; font-weight: 500; }
+        .point-desc { font-size: 14px; color: #666; line-height: 1.7; }
+        .point-desc .cn { color: #888; font-size: 13px; margin-top: 4px; }
+        .privacy-highlight { padding: 80px 20px; background: linear-gradient(135deg, #F8F9FA 0%, #FFF 100%); }
+        .privacy-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; margin-top: 40px; }
+        .privacy-card { padding: 40px; border-radius: 20px; }
+        .privacy-shield { background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%); border: 2px solid #4CAF50; }
+        .privacy-shield h3 { color: #2E7D32; font-size: 20px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        .privacy-shield h3 .cn { font-size: 14px; color: #558B2F; }
+        .privacy-list { list-style: none; }
+        .privacy-list li { padding: 12px 0; display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: #555; border-bottom: 1px dashed rgba(76,175,80,0.3); }
+        .privacy-list li:last-child { border-bottom: none; }
+        .privacy-list .icon { font-size: 18px; flex-shrink: 0; }
+        .privacy-list .cn { color: #777; font-size: 13px; margin-top: 4px; }
+        .cta { padding: 100px 20px; background: linear-gradient(135deg, #4CAF50 0%, #81C784 100%); text-align: center; }
+        .cta h2 { font-size: 36px; color: white; margin-bottom: 16px; }
+        .cta h2 .cn { font-size: 24px; font-weight: 400; opacity: 0.9; }
+        .cta > p { font-size: 18px; color: rgba(255,255,255,0.9); margin-bottom: 30px; }
+        .btn-white { background: white; color: #4CAF50; padding: 16px 40px; border-radius: 30px; text-decoration: none; font-weight: 600; font-size: 16px; display: inline-block; margin: 10px; }
+        .btn-outline { background: transparent; color: white; padding: 16px 40px; border-radius: 30px; text-decoration: none; font-weight: 600; font-size: 16px; display: inline-block; border: 2px solid white; margin: 10px; }
+        footer { padding: 60px 20px 40px; background: #2D3436; color: white; text-align: center; }
+        .footer-logo { font-size: 28px; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .footer-links { display: flex; justify-content: center; gap: 30px; margin-bottom: 30px; flex-wrap: wrap; }
+        .footer-links a { color: rgba(255,255,255,0.7); text-decoration: none; }
+        .footer-copy { color: rgba(255,255,255,0.5); font-size: 14px; }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 28px; }
+            .safety-grid .container { grid-template-columns: 1fr; }
+            .privacy-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="landing-page-v2.html" class="logo">
+                <span>🔍</span>
+                <span>Magic Magnifier</span>
+            </a>
+            <div class="nav-links">
+                <a href="landing-page-v2.html">Home</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="safety.html">Trust & Safety</a>
+                <a href="landing-page-v2.html#waitlist" class="btn-primary">Join Waitlist</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-container">
+            <div class="safety-badge">
+                <span>🛡️</span>
+                <span>Trust & Safety</span>
+            </div>
+            <h1>Our Commitment to <span>Cognitive Safety</span></h1>
+            <p class="subtitle-en">We believe that early childhood is the most critical window for cognitive evolution.</p>
+            <p class="subtitle-cn">我们深信，幼儿期是认知进化的最关键窗口。</p>
+        </div>
+    </section>
+
+    <section class="commitment">
+        <div class="commitment-box">
+            <h2>🛡️ Our Promise 我们的承诺</h2>
+            <p>Our AI isn't designed to be a digital babysitter; it is a carefully calibrated tool designed to spark curiosity, support healthy psychological development, and deepen family relationships.</p>
+            <p class="cn-text">我们的 AI 绝不是数字保姆；它是一个经过精心调校的工具，旨在激发好奇心、支持健康的心理发展，并深化家庭关系。</p>
+        </div>
+    </section>
+
+    <section class="safety-grid">
+        <div class="container">
+            <div class="safety-card">
+                <div class="safety-header">
+                    <span class="safety-icon">🧠</span>
+                    <div class="safety-title">
+                        <h3>Developmentally Appropriate</h3>
+                        <span class="cn">符合认知发展的互动设计</span>
+                    </div>
+                </div>
+                <div class="safety-slogan">
+                    No Overstimulation, Just Meaningful Discovery
+                    <span class="cn">| 拒绝过度刺激，只做有意义的探索</span>
+                </div>
+                <ul class="safety-points">
+                    <li>
+                        <div class="point-title">
+                            Aligned with Cognitive Theory
+                            <span class="badge">贴合认知理论</span>
+                        </div>
+                        <div class="point-desc">
+                            The interactions in Magic Magnifier are specifically designed for the 3-6 age group (the pre-operational stage). We focus on concrete imagery, imaginative play, and simple cause-and-effect, avoiding complex abstractions that frustrate young minds.
+                            <div class="cn">在 Magic Magnifier 中，所有的互动都专为 3-6 岁儿童（前运算阶段）设计。我们专注于具体表象、想象力游戏和简单的因果关系，避免让幼小心智感到挫败的复杂抽象概念。</div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="point-title">
+                            Gentle Pacing
+                            <span class="badge">温柔的节奏</span>
+                        </div>
+                        <div class="point-desc">
+                            Our AI responds with patience and calm. There are no flashing banner ads, no high-dopamine endless scrolls, and no dark patterns. Reading time remains a focused, peaceful sanctuary.
+                            <div class="cn">我们的 AI 回复充满耐心与平和。这里没有闪烁的横幅广告，没有高多巴胺的无尽滑动，也没有诱导性设计。阅读时光始终是一个专注、宁静的避风港。</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="safety-card">
+                <div class="safety-header">
+                    <span class="safety-icon">👨‍👩‍👧</span>
+                    <div class="safety-title">
+                        <h3>Fostering Real-World Relationships</h3>
+                        <span class="cn">促进真实的家庭连结</span>
+                    </div>
+                </div>
+                <div class="safety-slogan">
+                    Technology as a Bridge, Not a Barrier
+                    <span class="cn">| 让技术成为桥梁，而非屏障</span>
+                </div>
+                <ul class="safety-points">
+                    <li>
+                        <div class="point-title">
+                            Shared Exploration
+                            <span class="badge">共读共探</span>
+                        </div>
+                        <div class="point-desc">
+                            We design our stories to encourage conversation *outside* the screen. Our AI frequently suggests questions that children can ask their parents, strengthening intimate family relationships and emotional intelligence.
+                            <div class="cn">我们在故事设计中鼓励屏幕之外的对话。AI 会经常提出一些让孩子去询问家长的问题，从而巩固亲密的家庭关系和情感认知。</div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="point-title">
+                            Actionable Insights
+                            <span class="badge">可操作的洞察</span>
+                        </div>
+                        <div class="point-desc">
+                            We provide summaries of your child's interests and learning patterns, offering you practical ideas for offline activities and family education moments based on what they loved in the books.
+                            <div class="cn">我们会总结孩子的兴趣点和学习模式，并基于他们在绘本中喜爱的内容，为您提供线下活动和家庭教育的实用建议。</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="safety-card">
+                <div class="safety-header">
+                    <span class="safety-icon">📚</span>
+                    <div class="safety-title">
+                        <h3>Curated Picture Book Purity</h3>
+                        <span class="cn">纯净的绘本级内容库</span>
+                    </div>
+                </div>
+                <div class="safety-slogan">
+                    Every Word and Image, Carefully Filtered
+                    <span class="cn">| 每一句话、每一幅画，都经过严格过滤</span>
+                </div>
+                <ul class="safety-points">
+                    <li>
+                        <div class="point-title">
+                            Professional Standards
+                            <span class="badge">专业标准</span>
+                        </div>
+                        <div class="point-desc">
+                            Our generative AI operates within strict boundaries defined by professional picture book education principles. It is programmed to use age-appropriate vocabulary (high-frequency bilingual words) and generate safe, beautifully styled illustrations.
+                            <div class="cn">我们的生成式 AI 运行在由专业绘本教育原则设定的严格边界内。它被设定为只使用适合该年龄段的词汇（双语高频词），并生成安全、风格优美的插画。</div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="point-title">
+                            Zero Harmful Content
+                            <span class="badge">零有害内容</span>
+                        </div>
+                        <div class="point-desc">
+                            We employ rigorous filtering to ensure 100% child-safe content. There is absolutely no violence, no adult themes, and no inappropriate language.
+                            <div class="cn">我们采用严苛的过滤机制，确保 100% 的儿童安全内容。绝对没有暴力、没有成人主题、没有不当语言。</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="safety-card">
+                <div class="safety-header">
+                    <span class="safety-icon">🔒</span>
+                    <div class="safety-title">
+                        <h3>Ironclad Data Privacy</h3>
+                        <span class="cn">坚如磐石的数据隐私</span>
+                    </div>
+                </div>
+                <div class="safety-slogan">
+                    Your Family's Data Stays Yours
+                    <span class="cn">| 您家庭的数据，永远只属于您</span>
+                </div>
+                <ul class="safety-points">
+                    <li>
+                        <div class="point-title">
+                            No Public Training
+                            <span class="badge">不参与公共训练</span>
+                        </div>
+                        <div class="point-desc">
+                            The conversations and interactions your child has with our stories are private. We never use your family's personal data or voice inputs to train public AI models.
+                            <div class="cn">您的孩子与故事之间的对话和互动是绝对私密的。我们绝不使用您家庭的个人数据或语音输入来训练公共 AI 模型。</div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="point-title">
+                            Ad-Free Environment
+                            <span class="badge">无广告环境</span>
+                        </div>
+                        <div class="point-desc">
+                            Because we charge a fair price for our product, we do not need to monetize your attention. There are no third-party trackers, no external links, and zero advertisements.
+                            <div class="cn">因为我们为产品制定了合理的价格，我们不需要将您的注意力变现。这里没有第三方追踪器，没有外链，零广告。</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="privacy-highlight">
+        <div class="container">
+            <div class="privacy-grid">
+                <div class="privacy-card privacy-shield">
+                    <h3>🛡️ Data Privacy Promise <span class="cn">数据隐私承诺</span></h3>
+                    <ul class="privacy-list">
+                        <li>
+                            <span class="icon">✅</span>
+                            <div>
+                                No personal data used for public AI training
+                                <div class="cn">绝不将个人数据用于公共AI训练</div>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="icon">✅</span>
+                            <div>
+                                No third-party trackers
+                                <div class="cn">没有第三方追踪器</div>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="icon">✅</span>
+                            <div>
+                                No external links or advertisements
+                                <div class="cn">没有外部链接和广告</div>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="icon">✅</span>
+                            <div>
+                                Full parental control over all data
+                                <div class="cn">家长对所有数据拥有完全控制权</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="privacy-card" style="background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%); border: 2px solid #FF9800;">
+                    <h3 style="color: #E65100; font-size: 20px; margin-bottom: 20px;">📋 COPPA Compliant <span style="font-size: 14px; color: #F57C00;">符合儿童隐私保护法</span></h3>
+                    <ul class="privacy-list">
+                        <li>
+                            <span class="icon" style="color: #FF9800;">🏆</span>
+                            <div>
+                                Full compliance with Children's Online Privacy Protection Act
+                                <div class="cn">完全遵守儿童在线隐私保护法</div>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="icon" style="color: #FF9800;">🔐</span>
+                            <div>
+                                No personal identity collection without parental consent
+                                <div class="cn">未经家长同意不收集个人身份信息</div>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="icon" style="color: #FF9800;">📍</span>
+                            <div>
+                                No location data or GPS tracking
+                                <div class="cn">不收集位置数据或GPS追踪</div>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="icon" style="color: #FF9800;">🎙️</span>
+                            <div>
+                                No voice recordings stored
+                                <div class="cn">不存储语音记录</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <div class="container">
+            <h2>Give Your Child a Safe Space <br><span class="cn">给孩子一个安全的成长空间</span></h2>
+            <p>Join thousands of families who trust Magic Magnifier</p>
+            <a href="landing-page-v2.html#waitlist" class="btn-white">Join Waitlist 加入等待名单</a>
+            <a href="pricing.html" class="btn-outline">View Pricing 查看定价</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <span>🔍</span>
+                <span>Magic Magnifier</span>
+            </div>
+            <div class="footer-links">
+                <a href="landing-page-v2.html">Home</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="safety.html">Trust & Safety</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+            <p class="footer-copy">© 2025 Magic Magnifier. Made with 💚 for curious kids everywhere.</p>
+        </div>
+    </footer>
+</body>
+</html>

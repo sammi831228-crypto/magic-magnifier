@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing - Magic Magnifier | Flexible Plans</title>
+    <meta name="description" content="Simple, transparent pricing. No ads, no hidden fees. Choose the plan that's right for your family.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; line-height: 1.6; color: #333; }
+        .navbar { position: fixed; top: 0; left: 0; right: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); z-index: 1000; padding: 15px 0; box-shadow: 0 2px 20px rgba(0,0,0,0.05); }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 24px; font-weight: 700; color: #FF6B6B; display: flex; align-items: center; gap: 8px; text-decoration: none; }
+        .nav-links { display: flex; gap: 30px; align-items: center; }
+        .nav-links a { text-decoration: none; color: #666; font-weight: 500; }
+        .nav-links a:hover { color: #FF6B6B; }
+        .lang-switch { display: flex; align-items: center; gap: 8px; background: #f5f5f5; padding: 6px 12px; border-radius: 20px; cursor: pointer; }
+        .lang-switch span { font-size: 14px; font-weight: 600; color: #666; }
+        .lang-switch .active { color: #FF6B6B; }
+        .btn-primary { background: linear-gradient(135deg, #FF6B6B, #FF8E8E); color: white; padding: 12px 28px; border-radius: 25px; text-decoration: none; font-weight: 600; }
+        .btn-green { background: linear-gradient(135deg, #4CAF50, #81C784); color: white; padding: 16px 32px; border-radius: 30px; text-decoration: none; font-weight: 600; font-size: 16px; display: inline-block; border: none; cursor: pointer; }
+        .hero { padding: 140px 20px 60px; background: linear-gradient(135deg, #FFF5F5 0%, #E8F5E9 100%); text-align: center; }
+        .hero h1 { font-size: 48px; color: #2D3436; margin-bottom: 16px; }
+        .hero h1 span { color: #FF6B6B; }
+        .hero > p { font-size: 20px; color: #636E72; max-width: 600px; margin: 0 auto 20px; }
+        .cn { display: none; color: #888; font-size: 0.85em; }
+        body.zh .cn { display: inline; }
+        .value-prop { background: white; padding: 20px 40px; border-radius: 16px; display: inline-block; margin-top: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .value-prop p { color: #555; font-size: 16px; margin: 8px 0; }
+        .pricing-section { padding: 80px 20px; background: white; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .section-title { text-align: center; margin-bottom: 50px; }
+        .section-title h2 { font-size: 36px; color: #2D3436; margin-bottom: 12px; }
+        .section-title p { color: #636E72; }
+        
+        /* Lifetime Card - Prominent */
+        .lifetime-card { background: linear-gradient(135deg, #FF6B6B 0%, #FF8E8E 50%, #4CAF50 100%); border-radius: 30px; padding: 50px 40px; color: white; text-align: center; margin-bottom: 60px; position: relative; overflow: hidden; box-shadow: 0 20px 60px rgba(255,107,107,0.3); }
+        .lifetime-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.2); padding: 10px 24px; border-radius: 25px; font-size: 14px; font-weight: 700; margin-bottom: 20px; }
+        .lifetime-card h2 { font-size: 42px; margin-bottom: 12px; }
+        .lifetime-card .subtitle { font-size: 20px; opacity: 0.95; margin-bottom: 30px; }
+        .lifetime-price { font-size: 64px; font-weight: 700; margin-bottom: 8px; }
+        .lifetime-price span { font-size: 20px; opacity: 0.8; }
+        .lifetime-original { font-size: 18px; text-decoration: line-through; opacity: 0.7; margin-bottom: 8px; }
+        .lifetime-spots { background: rgba(0,0,0,0.2); padding: 12px 24px; border-radius: 25px; display: inline-block; margin: 20px 0; font-weight: 600; }
+        .lifetime-benefits { display: flex; justify-content: center; gap: 40px; margin: 30px 0; flex-wrap: wrap; }
+        .lifetime-benefits li { display: flex; align-items: center; gap: 8px; font-size: 16px; }
+        
+        /* Subscription Cards */
+        .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-bottom: 60px; }
+        .pricing-card { background: #FAFAFA; border-radius: 24px; padding: 40px 30px; text-align: center; border: 2px solid transparent; transition: all 0.3s; position: relative; }
+        .pricing-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); border-color: #FF6B6B; }
+        .pricing-card.popular { background: linear-gradient(135deg, #FFF5F5 0%, #FFF 100%); border-color: #FF6B6B; }
+        .plan-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #4CAF50; color: white; padding: 6px 20px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+        .plan-name { font-size: 22px; font-weight: 700; color: #2D3436; margin-bottom: 8px; margin-top: 10px; }
+        .plan-desc { color: #888; font-size: 14px; margin-bottom: 24px; }
+        .plan-price { font-size: 48px; font-weight: 700; color: #2D3436; margin-bottom: 4px; }
+        .plan-price span { font-size: 16px; color: #888; font-weight: 500; }
+        .plan-save { color: #4CAF50; font-size: 14px; font-weight: 600; margin-bottom: 24px; }
+        .plan-features { list-style: none; text-align: left; margin-bottom: 30px; }
+        .plan-features li { padding: 10px 0; color: #555; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #eee; }
+        .plan-features li:last-child { border-bottom: none; }
+        
+        /* Comparison Table */
+        .comparison { padding: 80px 20px; background: #F8F9FA; }
+        .comparison-table { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.05); max-width: 800px; margin: 0 auto; }
+        .comparison-row { display: grid; grid-template-columns: 1fr 200px; padding: 20px 30px; border-bottom: 1px solid #eee; align-items: center; }
+        .comparison-row:last-child { border-bottom: none; }
+        .comparison-row.header { background: linear-gradient(135deg, #FF6B6B, #FF8E8E); color: white; font-weight: 600; }
+        .comparison-feature { font-size: 16px; color: #333; }
+        .comparison-feature .cn { display: block; font-size: 13px; color: #666; margin-top: 4px; }
+        body.zh .comparison-feature { margin-bottom: 4px; }
+        .comparison-value { text-align: center; color: #4CAF50; font-weight: 600; font-size: 18px; }
+        
+        /* FAQ */
+        .faq { padding: 80px 20px; background: white; }
+        .faq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; max-width: 900px; margin: 40px auto 0; }
+        .faq-item { background: #FAFAFA; padding: 30px; border-radius: 16px; }
+        .faq-item h3 { font-size: 17px; color: #2D3436; margin-bottom: 12px; }
+        .faq-item h3 .cn { display: block; font-size: 14px; color: #888; margin-top: 4px; }
+        body.zh .faq-item h3 { margin-bottom: 8px; }
+        .faq-item p { color: #666; font-size: 15px; line-height: 1.7; }
+        .faq-item p .cn { display: block; font-size: 13px; color: #888; margin-top: 6px; }
+        
+        footer { padding: 60px 20px 40px; background: #2D3436; color: white; text-align: center; }
+        .footer-links { display: flex; justify-content: center; gap: 30px; margin-bottom: 30px; flex-wrap: wrap; }
+        .footer-links a { color: rgba(255,255,255,0.7); text-decoration: none; }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 32px; }
+            .pricing-grid { grid-template-columns: 1fr; }
+            .lifetime-benefits { flex-direction: column; gap: 15px; }
+            .faq-grid { grid-template-columns: 1fr; }
+            .comparison-row { grid-template-columns: 1fr 120px; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="landing-page-v2" class="logo"><span>🔍</span><span>Magic Magnifier</span></a>
+            <div class="nav-links">
+                <a href="landing-page-v2">Home</a>
+                <a href="safety">Trust & Safety</a>
+                <a href="pricing">Pricing</a>
+                <div class="lang-switch" onclick="toggleLang()"><span id="lang-en" class="active">EN</span><span>/</span><span id="lang-zh">ZH</span></div>
+                <a href="landing-page-v2#waitlist" class="btn-primary">Join Waitlist</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Simple, <span>Transparent</span> Pricing</h1>
+        <p>No ads, no hidden fees, no data selling.<span class="cn">零广告、零隐藏费用、绝不转售数据。</span></p>
+        <p style="font-size: 18px; color: #4CAF50; font-weight: 600;">Invest in your child's cognitive evolution.<span class="cn">为孩子的认知进化进行有价值的投资。</span></p>
+    </section>
+
+    <section class="pricing-section">
+        <div class="container">
+            <!-- Lifetime Card - Most Prominent -->
+            <div class="lifetime-card">
+                <div class="lifetime-badge">⚡ Early Bird Special · 限时早鸟特权</div>
+                <h2>Lifetime Member<span class="cn"> 终身会员</span></h2>
+                <p class="subtitle">One-time payment · Support independent development<span class="cn"> 一次性付款 · 支持独立开发者</span></p>
+                <div class="lifetime-price">$49<span class="cn">美元</span></div>
+                <div class="lifetime-original">$299 (Regular Price)</div>
+                <div class="lifetime-spots">🔥 Only 47 spots remaining! · 仅剩47个名额</div>
+                <ul class="lifetime-benefits">
+                    <li>✅ Lifetime Premium Access<span class="cn"> 终身高级访问</span></li>
+                    <li>✅ All Future Features<span class="cn"> 所有未来功能</span></li>
+                    <li>✅ No Ads, Ever<span class="cn"> 永久无广告</span></li>
+                    <li>✅ Priority Support<span class="cn"> 优先客服</span></li>
+                </ul>
+                <a href="landing-page-v2#waitlist" class="btn-green">Join Waitlist · 加入等待名单</a>
+            </div>
+
+            <!-- Subscription Plans -->
+            <div class="section-title">
+                <h2>Subscription Plans<span class="cn"> 订阅方案</span></h2>
+                <p>Flexible options for every family<span class="cn"> 为每个家庭提供灵活选择</span></p>
+            </div>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="plan-name">Monthly Explorer<span class="cn"> 月度探索者</span></div>
+                    <div class="plan-desc">Flexible, no pressure<span class="cn"> 灵活无压力</span></div>
+                    <div class="plan-price">$9.99<span>/month</span></div>
+                    <div class="plan-save" style="opacity: 0;">—</div>
+                    <ul class="plan-features">
+                        <li>✅ Unlimited interactive reading</li>
+                        <li>✅ Bilingual support (EN/ZH)</li>
+                        <li>✅ Piaget-based learning reports</li>
+                        <li>✅ Ad-free sanctuary</li>
+                        <li>✅ New books monthly</li>
+                    </ul>
+                    <a href="landing-page-v2#waitlist" class="btn-primary">Join Waitlist</a>
+                </div>
+
+                <div class="pricing-card popular">
+                    <div class="plan-badge">POPULAR · 最受欢迎</div>
+                    <div class="plan-name">Growth Semi-Annual<span class="cn"> 半年成长包</span></div>
+                    <div class="plan-desc">One cognitive semester<span class="cn"> 一个认知学期</span></div>
+                    <div class="plan-price">$45<span>($7.5/mo)</span></div>
+                    <div class="plan-save">Save 25% · 省25%</div>
+                    <ul class="plan-features">
+                        <li>✅ Everything in Monthly</li>
+                        <li>✅ Bilingual support (EN/ZH)</li>
+                        <li>✅ Piaget-based learning reports</li>
+                        <li>✅ Ad-free sanctuary</li>
+                        <li>✅ New books monthly</li>
+                    </ul>
+                    <a href="landing-page-v2#waitlist" class="btn-primary">Join Waitlist</a>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="plan-name">Annual Discovery<span class="cn"> 年度发现家</span></div>
+                    <div class="plan-desc">Best value for full year<span class="cn"> 全年最佳价值</span></div>
+                    <div class="plan-price">$79<span>($6.5/mo)</span></div>
+                    <div class="plan-save">Save 35% · 省35%</div>
+                    <ul class="plan-features">
+                        <li>✅ Everything in Semi-Annual</li>
+                        <li>✅ Bilingual support (EN/ZH)</li>
+                        <li>✅ Piaget-based learning reports</li>
+                        <li>✅ Ad-free sanctuary</li>
+                        <li>✅ New books monthly</li>
+                    </ul>
+                    <a href="landing-page-v2#waitlist" class="btn-primary">Join Waitlist</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="comparison">
+        <div class="container">
+            <div class="section-title">
+                <h2>What's Included<span class="cn"> 功能对比</span></h2>
+                <p>All plans include these premium features<span class="cn"> 所有方案均包含以下高级功能</span></p>
+            </div>
+            <div class="comparison-table">
+                <div class="comparison-row header">
+                    <div class="comparison-feature">Feature<span class="cn"> 功能</span></div>
+                    <div class="comparison-value">All Plans<span class="cn"> 全部方案</span></div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comparison-feature">Unlimited Interactive Reading<span class="cn"> 无限次互动阅读</span></div>
+                    <div class="comparison-value">✅</div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comparison-feature">Bilingual Support (EN/ZH)<span class="cn"> 中英双语支持</span></div>
+                    <div class="comparison-value">✅</div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comparison-feature">Piaget-Based Learning Reports<span class="cn"> 基于皮亚杰理论的学习报告</span></div>
+                    <div class="comparison-value">✅</div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comparison-feature">Ad-Free Sanctuary<span class="cn"> 无广告的纯净避风港</span></div>
+                    <div class="comparison-value">✅</div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comparison-feature">New Books Every Month<span class="cn"> 每月新增绘本</span></div>
+                    <div class="comparison-value">✅</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq">
+        <div class="container">
+            <div class="section-title">
+                <h2>Pricing FAQ<span class="cn"> 定价常见问题</span></h2>
+            </div>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h3>Why a one-time payment option?<span class="cn"> 为什么提供终身买断？</span></h3>
+                    <p>As an independent project, we want to reward our earliest supporters who believe in our mission of safe, AI-powered education.<span class="cn"> 作为独立项目，我们希望回馈那些相信"安全AI教育"理念的早期支持者。</span></p>
+                </div>
+                <div class="faq-item">
+                    <h3>Can I cancel my subscription?<span class="cn"> 订阅可以取消吗？</span></h3>
+                    <p>Yes, you can cancel your monthly or annual subscription anytime with one click. No questions asked.<span class="cn"> 是的，您可以随时一键取消月度或年度订阅，无需理由。</span></p>
+                </div>
+                <div class="faq-item">
+                    <h3>What's the difference between plans?<span class="cn"> 方案之间有什么区别？</span></h3>
+                    <p>All plans include the same features. The difference is only in billing cycle and discount. Lifetime is a one-time payment for permanent access.<span class="cn"> 所有方案功能相同，区别仅在于计费周期和折扣。终身方案是一次性付款获得永久访问权。</span></p>
+                </div>
+                <div class="faq-item">
+                    <h3>Is there a free trial?<span class="cn"> 有免费试用吗？</span></h3>
+                    <p>Yes! All subscription plans come with a 7-day free trial. No credit card required to start.<span class="cn"> 是的！所有订阅方案都包含7天免费试用，开始试用无需信用卡。</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-links">
+            <a href="landing-page-v2">Home</a>
+            <a href="safety">Trust & Safety</a>
+            <a href="pricing">Pricing</a>
+        </div>
+        <p style="color: rgba(255,255,255,0.5);">© 2025 Magic Magnifier · Made with 💖 for curious kids</p>
+    </footer>
+
+    <script>
+        function toggleLang() {
+            document.body.classList.toggle('zh');
+            const en = document.getElementById('lang-en');
+            const zh = document.getElementById('lang-zh');
+            if (document.body.classList.contains('zh')) {
+                en.classList.remove('active');
+                zh.classList.add('active');
+            } else {
+                zh.classList.remove('active');
+                en.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
